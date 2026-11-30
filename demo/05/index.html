@@ -7,19 +7,25 @@
     <link rel="stylesheet" href="../base.css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic&display=swap" />
     <style>
+      main {
+        padding-block: 14px;
+      }
+
       .examples {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
       }
 
       figure {
+        flex: 1 1 132px;
+        min-inline-size: 0;
         display: grid;
         grid-template-rows: auto 1fr;
         justify-items: center;
-        gap: 14px;
+        gap: 8px;
         margin: 0;
-        padding: 14px 0 0;
+        padding: 10px 0 0;
         text-align: center;
         border: 1px solid #777180;
         border-radius: 10px;
@@ -37,7 +43,8 @@
         display: grid;
         place-items: start center;
         width: 100%;
-        padding: 16px 4px 20px;
+        min-block-size: 134px;
+        padding: 24px 8px 30px;
         color: #000;
         font: 16px "Zen Maru Gothic", serif;
         background: #ffffff;
@@ -45,10 +52,16 @@
 
         .bubble {
           box-sizing: content-box;
+          /* 枠線や影の指定を変えず、両方を同じ倍率で拡大する */
+          scale: 1.3;
+          transform-origin: top center;
         }
       }
 
       .comparison {
+        width: min(100%, 464px);
+        margin-inline: auto;
+
         .controls {
           margin-block-end: 14px;
         }
@@ -59,6 +72,29 @@
         }
       }
 
+      @media (width < 480px) {
+        main {
+          padding-block: 8px;
+        }
+
+        .comparison .controls {
+          margin-block-end: 8px;
+        }
+
+        figure {
+          gap: 6px;
+          padding-block-start: 7px;
+        }
+
+        .sample {
+          min-block-size: 88px;
+          padding: 8px 4px 12px;
+
+          .bubble {
+            scale: 1;
+          }
+        }
+      }
     </style>
     <!-- 旧作例 01-06 のCSSを転載。Copyright (c) 2024 ICS INC. (MIT) -->
     <style>
