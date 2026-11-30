@@ -6,6 +6,12 @@
     <title>Image Borders and Shadows | CSS border-shape</title>
     <link rel="stylesheet" href="../base.css" />
     <style>
+      @media (width < 560px) {
+        main {
+          padding-block: 12px;
+        }
+      }
+
       .comparison {
         --card-width: min(100%, 205px);
         --shadow-offset: clamp(4px, 0.8vw, 8px);
@@ -16,7 +22,7 @@
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 24px clamp(12px, 3vw, 28px);
 
-          @media (width >= 760px) {
+          @media (width >= 560px) {
             grid-template-columns: repeat(4, minmax(0, 1fr));
           }
         }
@@ -112,6 +118,23 @@
 
         &:has(#shadow:not(:checked)) .photo {
           box-shadow: none;
+        }
+
+        /* 狭い画面でも2行分の写真と手法名をまとめて見せる */
+        @media (width < 560px) {
+          --card-width: min(100%, 27vw);
+
+          .controls {
+            margin-block-end: 12px;
+          }
+
+          .stage {
+            row-gap: 10px;
+          }
+
+          figure {
+            gap: 6px;
+          }
         }
       }
     </style>
