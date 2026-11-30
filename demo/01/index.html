@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Image Buttons | CSS border-shape</title>
+    <title>Image Borders and Shadows | CSS border-shape</title>
     <link rel="stylesheet" href="../base.css" />
     <style>
       .comparison {
@@ -34,13 +34,6 @@
             color: var(--muted);
           }
 
-          /* アウトラインが切り取られる場合も、フォーカス位置は比較名で示す */
-          &:has(.photo:focus) figcaption {
-            color: var(--ink);
-            text-decoration: underline;
-            text-underline-offset: 0.25em;
-          }
-
           code {
             font-size: clamp(0.7rem, 2.6vw, 0.88rem);
             font-weight: 700;
@@ -68,22 +61,12 @@
         /* 比較条件をそろえるため、輪郭・画像・枠線・影を共通化する */
         .photo {
           --hexagon: polygon(24% 7%, 75% 7%, 96% 51%, 77% 89%, 31% 94%, 4% 60%);
-          display: block;
           width: var(--card-width);
           aspect-ratio: 1;
-          padding: 0;
           overflow: hidden;
-          appearance: none;
           background: transparent;
           border: clamp(2px, 0.5vw, 5px) solid var(--edge);
           box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow-color);
-          cursor: pointer;
-
-          /* すべての手法で、図形を指定した要素自身に同じリングを描く */
-          &:focus {
-            outline: 3px solid var(--focus);
-            outline-offset: 5px;
-          }
 
           img {
             /* 同じ寸法のボックスに同じ画像を収める */
@@ -130,18 +113,6 @@
         &:has(#shadow:not(:checked)) .photo {
           box-shadow: none;
         }
-
-        .focus-hint {
-          margin: 24px 0 0;
-          color: var(--muted);
-          font-size: 0.875rem;
-          text-align: center;
-
-          kbd {
-            font: inherit;
-            font-weight: 700;
-          }
-        }
       }
     </style>
   </head>
@@ -154,33 +125,32 @@
         </div>
         <div class="stage">
           <figure>
-            <button class="photo shaped" type="button" aria-labelledby="shape-caption">
+            <div class="photo shaped">
               <img src="./beach.webp" width="720" height="720" alt="Waves on a beach at sunrise" />
-            </button>
-            <figcaption id="shape-caption"><code class="featured">border-shape</code></figcaption>
+            </div>
+            <figcaption><code class="featured">border-shape</code></figcaption>
           </figure>
           <figure>
-            <button class="photo clipped" type="button" aria-labelledby="clip-caption">
+            <div class="photo clipped">
               <img src="./beach.webp" width="720" height="720" alt="Waves on a beach at sunrise" />
-            </button>
-            <figcaption id="clip-caption"><code>clip-path</code></figcaption>
+            </div>
+            <figcaption><code>clip-path</code></figcaption>
           </figure>
           <figure>
-            <button class="photo masked" type="button" aria-labelledby="mask-caption">
+            <div class="photo masked">
               <img src="./beach.webp" width="720" height="720" alt="Waves on a beach at sunrise" />
-            </button>
-            <figcaption id="mask-caption"><code>mask-image</code></figcaption>
+            </div>
+            <figcaption><code>mask-image</code></figcaption>
           </figure>
           <figure>
             <div class="shadow-wrapper">
-              <button class="photo clipped" type="button" aria-labelledby="shadow-caption">
+              <div class="photo clipped">
                 <img src="./beach.webp" width="720" height="720" alt="Waves on a beach at sunrise" />
-              </button>
+              </div>
             </div>
-            <figcaption id="shadow-caption"><code>clip-path</code><br />+ <code>drop-shadow()</code></figcaption>
+            <figcaption><code>clip-path</code><br />+ <code>drop-shadow()</code></figcaption>
           </figure>
         </div>
-        <p class="focus-hint">Click or press <kbd>Tab</kbd> to focus</p>
       </div>
       <p class="unsupported">This browser does not support <code>border-shape</code>.</p>
     </main>
