@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image Buttons | CSS border-shape</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      .comparison {
+        --card-width: min(100%, 205px);
+        --shadow-offset: clamp(4px, 0.8vw, 8px);
+        --shadow-color: var(--lavender);
+
+        .stage {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 24px clamp(12px, 3vw, 28px);
+
+          @media (width >= 760px) {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+          }
+        }
+
+        figure {
+          display: grid;
+          grid-template-rows: auto 1fr;
+          justify-items: center;
+          gap: 14px;
+          margin: 0;
+          text-align: center;
+
+          figcaption {
+            line-height: 1.3;
+            color: var(--muted);
+          }
+
+          /* アウトラインが切り取られる場合も、フォーカス位置は比較名で示す */
+          &:has(.photo:focus) figcaption {
+            color: var(--ink);
+            text-decoration: underline;
+            text-underline-offset: 0.25em;
+          }
+
+          code {
+            font-size: clamp(0.7rem, 2.6vw, 0.88rem);
+            font-weight: 700;
+          }
+
+          .featured {
+            color: var(--ink);
+          }
+
+          .featured::before {
+            /* 比較の主役を示す装飾。読み上げ用の文字は追加しない */
+            content: "";
+            display: inline-block;
+            width: 0.8em;
+            aspect-ratio: 1;
+            margin-inline-end: 0.3em;
+            background: var(--lavender);
+            clip-path: polygon(
+              50% 0%, 64% 34%, 100% 38%, 73% 63%, 80% 100%,
+              50% 81%, 20% 100%, 27% 63%, 0% 38%, 36% 34%
+            );
+          }
+        }
+
+        /* 比較条件をそろえるため、輪郭・画像・枠線・影を共通化する */
+        .photo {
+          --hexagon: polygon(24% 7%, 75% 7%, 96% 51%, 77% 89%, 31% 94%, 4% 60%);
+          display: block;
+          width: var(--card-width);
+          aspect-ratio: 1;
+          padding: 0;
+          overflow: hidden;
+          appearance: none;
+          background: transparent;
+          border: clamp(2px, 0.5vw, 5px) solid var(--edge);
+          box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow-color);
+          cursor: pointer;
+
+          /* すべての手法で、図形を指定した要素自身に同じリングを描く */
+          &:focus {
+            outline: 3px solid var(--focus);
+            outline-offset: 5px;
+          }
+
+          img {
+            /* 同じ寸法のボックスに同じ画像を収める */
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+
+          &.clipped {
+            clip-path: var(--hexagon) border-box;
+          }
+
+          &.shaped {
+            border-shape: var(--hexagon) border-box;
+          }
+
+          &.masked {
+            /* 同じ頂点を持つSVGの不透明な部分だけを表示する */
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='24,7 75,7 96,51 77,89 31,94 4,60'/%3E%3C/svg%3E");
+            mask-size: 100% 100%;
+          }
+        }
+
+        .shadow-wrapper {
+          width: var(--card-width);
+
+          .photo {
+            width: 100%;
+            box-shadow: none;
+          }
+        }
+
+        &:has(#shadow:checked) .shadow-wrapper {
+          /* 親に適用し、切り抜いた後の輪郭に同じ色・距離の影を付ける */
+          filter: drop-shadow(var(--shadow-offset) var(--shadow-offset) 0 var(--shadow-color));
+        }
+
+        &:has(#border:not(:checked)) .photo {
+          /* 幅を0にして、枠線を外したときの写真の輪郭を比較する */
+          border-width: 0;
+        }
+
+        &:has(#shadow:not(:checked)) .photo {
+          box-shadow: none;
+        }
+
+        .focus-hint {
+          margin: 24px 0 0;
+          color: var(--muted);
+          font-size: 0.875rem;
+          text-align: center;
+
+          kbd {
+            font: inherit;
+            font-weight: 700;
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="comparison supported-content">
+        <div class="controls">
+          <label><input id="border" type="checkbox" checked /> Border</label>
+          <label><input id="shadow" type="checkbox" checked /> Shadow</label>
+        </div>
+        <div class="stage">
+          <figure>
+            <button class="photo shaped" type="button" aria-labelledby="shape-caption">
+              <img src="./beach.webp" width="720" height="720" alt="Waves on a beach at sunrise" />
+            </button>
+            <figcaption id="shape-caption"><code class="featured">border-shape</code></figcaption>
+          </figure>
+          <figure>
+            <button class="photo clipped" type="button" aria-labelledby="clip-caption">
+              <img src="./beach.webp" width="720" height="720" alt="Waves on a beach at sunrise" />
+            </button>
+            <figcaption id="clip-caption"><code>clip-path</code></figcaption>
+          </figure>
+          <figure>
+            <button class="photo masked" type="button" aria-labelledby="mask-caption">
+              <img src="./beach.webp" width="720" height="720" alt="Waves on a beach at sunrise" />
+            </button>
+            <figcaption id="mask-caption"><code>mask-image</code></figcaption>
+          </figure>
+          <figure>
+            <div class="shadow-wrapper">
+              <button class="photo clipped" type="button" aria-labelledby="shadow-caption">
+                <img src="./beach.webp" width="720" height="720" alt="Waves on a beach at sunrise" />
+              </button>
+            </div>
+            <figcaption id="shadow-caption"><code>clip-path</code><br />+ <code>drop-shadow()</code></figcaption>
+          </figure>
+        </div>
+        <p class="focus-hint">Click or press <kbd>Tab</kbd> to focus</p>
+      </div>
+      <p class="unsupported">This browser does not support <code>border-shape</code>.</p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,132 @@
+:root {
+  color-scheme: dark;
+  --canvas: #393838;
+  --ink: #fbf9ff;
+  --muted: #dedbec;
+  --edge: #ece8ff;
+  --lavender: #b7aff5;
+  --violet: #5141c3;
+  --indigo: #302295;
+  --focus: #d1c8ff;
+  --control-accent: #b4a7ff;
+  font: 100% / 1.5 ui-rounded, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+main {
+  display: grid;
+  align-content: center;
+  width: min(920px, calc(100% - 32px));
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-block: clamp(32px, 6vw, 64px);
+}
+
+a {
+  color: var(--ink);
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+code {
+  font-family: ui-monospace, monospace;
+}
+
+/* 操作部を作品と同じ中央線にそろえる */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 24px;
+  margin-block-end: clamp(24px, 5vw, 48px);
+  font-weight: 700;
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  input {
+    margin: 0;
+    accent-color: var(--control-accent);
+  }
+
+  input[type="checkbox"] {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* グループ名は読み上げ用に残し、画面には表示しない */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+/* 選択肢はネイティブのラジオボタンとして残し、表示はラベルに任せる */
+.choice {
+  position: relative;
+  display: inline-grid;
+
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    clip-path: inset(50%);
+  }
+
+  label {
+    cursor: pointer;
+  }
+
+  input:focus-visible + label {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+/* 対応環境でだけ作例を表示する */
+.unsupported {
+  display: none;
+}
+
+@supports not (border-shape: shape(from 0 0, line to 100% 100%, close)) {
+  .supported-content {
+    display: none;
+  }
+
+  .unsupported {
+    display: block;
+    padding: 20px;
+    border: 1px solid var(--lavender);
+    border-radius: 12px;
+  }
+}

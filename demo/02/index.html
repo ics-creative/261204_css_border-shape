@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Speech Bubbles | CSS border-shape</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      .bubble-demo {
+        .choices {
+          gap: 8px;
+
+          label {
+            justify-content: center;
+            min-width: 64px;
+            padding: 7px 13px;
+            color: var(--edge);
+            border: 1px solid #a39cad;
+            border-radius: 8px;
+          }
+
+          label:hover {
+            border-color: var(--edge);
+          }
+
+          input:checked + label {
+            color: var(--indigo);
+            background: var(--edge);
+            border-color: var(--edge);
+          }
+        }
+
+        .stage {
+          display: grid;
+          place-items: center;
+        }
+
+        /* 曲線からしっぽまでを1本の閉じたパスとして描く */
+        .bubble {
+          --outline: shape(
+            from 49% 5%,
+            curve to 96% 47% with 78% 4% / 96% 20%,
+            curve to 25% 81% with 96% 79% / 58% 92%,
+            line to 11% 95%,
+            line to 15% 73%,
+            curve to 49% 5% with -13% 42% / 11% 5%,
+            close
+          );
+          display: grid;
+          place-items: center;
+          width: min(calc(100% - 16px), 368px);
+          aspect-ratio: 1.64;
+          margin: 0;
+          padding: 10px 20px;
+          padding-block-end: clamp(30px, 6vw, 44px);
+          color: var(--indigo);
+          background: var(--edge);
+          border: 2px solid var(--edge);
+          border-shape: var(--outline);
+          box-shadow: 7px 8px var(--violet);
+
+          /* 会話を表す3つの点を装飾として描く */
+          &::before {
+            content: "";
+            width: 10px;
+            aspect-ratio: 1;
+            background: currentColor;
+            border-radius: 50%;
+            box-shadow: -19px 0 currentColor, 19px 0 currentColor;
+          }
+        }
+
+        /* ラジオボタンの選択に合わせて輪郭と配色を差し替える */
+        &:has(#rounded:checked) .bubble {
+          --outline: shape(
+            from 18% 7%,
+            hline to 82%,
+            curve to 96% 29% with 90% 7% / 96% 15%,
+            vline to 62%,
+            curve to 82% 83% with 96% 75% / 90% 83%,
+            hline to 77%,
+            line to 82% 97%,
+            line to 63% 83%,
+            hline to 18%,
+            curve to 4% 62% with 10% 83% / 4% 75%,
+            vline to 29%,
+            curve to 18% 7% with 4% 15% / 10% 7%,
+            close
+          );
+          color: var(--edge);
+          background: var(--indigo);
+          box-shadow: 7px 8px var(--lavender);
+        }
+
+        &:has(#cloud:checked) .bubble {
+          --outline: shape(
+            from 21% 24%,
+            curve to 50% 12% with 24% 1% / 41% 0%,
+            curve to 77% 20% with 58% 0% / 74% 2%,
+            curve to 90% 54% with 93% 14% / 102% 42%,
+            curve to 66% 81% with 97% 76% / 81% 92%,
+            curve to 53% 84% with 62% 87% / 57% 87%,
+            curve to 43% 96% with 50% 91% / 47% 95%,
+            line to 44% 84%,
+            curve to 24% 76% with 33% 91% / 25% 86%,
+            curve to 12% 47% with 6% 82% / 1% 63%,
+            curve to 21% 24% with 6% 34% / 13% 23%,
+            close
+          );
+          background: var(--lavender);
+          box-shadow: 7px 8px var(--indigo);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="bubble-demo supported-content">
+        <fieldset>
+          <legend class="visually-hidden">Bubble shape</legend>
+          <div class="choices controls">
+            <div class="choice">
+              <input id="oval" name="bubble" type="radio" checked />
+              <label for="oval">Oval</label>
+            </div>
+            <div class="choice">
+              <input id="rounded" name="bubble" type="radio" />
+              <label for="rounded">Box</label>
+            </div>
+            <div class="choice">
+              <input id="cloud" name="bubble" type="radio" />
+              <label for="cloud">Cloud</label>
+            </div>
+          </div>
+        </fieldset>
+        <div class="stage">
+          <div class="bubble"></div>
+        </div>
+      </div>
+      <p class="unsupported">This browser does not support <code>border-shape</code>.</p>
+    </main>
+  </body>
+</html>
