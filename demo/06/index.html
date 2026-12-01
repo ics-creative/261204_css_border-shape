@@ -245,6 +245,20 @@
     <script>
       const links = Array.from(document.querySelectorAll(".section-demo nav a"));
 
+      // Spaceでも切り替えられるようにし、キーを押し続けたときのスクロールを防ぐ
+      for (const link of links) {
+        link.addEventListener("keydown", (event) => {
+          if (event.key !== " " || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+            return;
+          }
+
+          event.preventDefault();
+          if (!event.repeat) {
+            link.click();
+          }
+        });
+      }
+
       // 戻る・進むや、ハッシュ付きURLで開いた場合にも現在地をそろえる
       function updateCurrentLink() {
         const current = links.find((link) => link.hash === location.hash) ?? links[0];
