@@ -14,11 +14,11 @@
       .examples {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
+        gap: clamp(12px, 2vw, 24px);
       }
 
       figure {
-        flex: 1 1 132px;
+        flex: 1 1 156px;
         min-inline-size: 0;
         display: grid;
         grid-template-rows: auto 1fr;
@@ -63,7 +63,8 @@
       }
 
       .comparison {
-        width: min(100%, 464px);
+        /* 記事の埋め込みではコンパクトに、広い画面では比較枠を広げる */
+        width: min(100%, clamp(464px, 52vw, 768px));
         margin-inline: auto;
 
         .controls {
@@ -73,6 +74,16 @@
         /* 比較条件をそろえ、両方の本体に同じ box-shadow を適用する */
         &:has(#shadow:checked) .bubble {
           box-shadow: 4px 6px 0 var(--lavender);
+        }
+      }
+
+      @media (width >= 1080px) {
+        .sample {
+          min-block-size: 164px;
+
+          .bubble {
+            scale: 1.8;
+          }
         }
       }
 
