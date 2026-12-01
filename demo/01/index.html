@@ -14,21 +14,14 @@
         --shadow-offset: clamp(4px, 0.8vw, 8px);
 
         .stage {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
           gap: clamp(10px, 2vw, 20px);
         }
 
         figure {
           flex-basis: min(100%, 14.5rem);
-          display: flex;
-          flex-wrap: wrap;
           align-content: start;
           align-items: center;
-          justify-content: center;
           gap: clamp(6px, 1vw, 14px);
-          text-align: center;
 
           figcaption {
             flex: 0 0 min(100%, 130px);
@@ -97,26 +90,26 @@
           <label><input id="border" type="checkbox" checked /> Border</label>
           <label><input id="shadow" type="checkbox" checked /> Shadow</label>
         </div>
-        <div class="stage">
-          <figure>
+        <div class="stage flex-wrap-center">
+          <figure class="flex-wrap-center">
             <div class="photo shaped">
               <img src="./beach.webp" width="720" height="720" alt="Waves on a beach at sunrise" />
             </div>
             <figcaption><code>border-shape</code></figcaption>
           </figure>
-          <figure>
+          <figure class="flex-wrap-center">
             <div class="photo clipped">
               <img src="./beach.webp" width="720" height="720" alt="Waves on a beach at sunrise" />
             </div>
             <figcaption><code>clip-path</code></figcaption>
           </figure>
-          <figure>
+          <figure class="flex-wrap-center">
             <div class="photo masked">
               <img src="./beach.webp" width="720" height="720" alt="Waves on a beach at sunrise" />
             </div>
             <figcaption><code>mask-image</code></figcaption>
           </figure>
-          <figure>
+          <figure class="flex-wrap-center">
             <div class="shadow-wrapper">
               <div class="photo clipped">
                 <img src="./beach.webp" width="720" height="720" alt="Waves on a beach at sunrise" />

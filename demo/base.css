@@ -30,12 +30,16 @@ body {
   background: var(--canvas);
 }
 
+main,
+.center-inline {
+  margin-inline: auto;
+}
+
 main {
   display: grid;
   align-content: center;
   width: min(920px, calc(100% - 32px));
   min-height: 100svh;
-  margin-inline: auto;
   padding-block: clamp(8px, 2vw, 32px);
 }
 
@@ -62,10 +66,20 @@ nav a {
   text-decoration: none;
 }
 
-.controls {
+figcaption,
+.text-center,
+.tooltip {
+  text-align: center;
+}
+
+.controls,
+.flex-wrap-center {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+}
+
+.controls {
   gap: 12px 24px;
   margin-block-end: clamp(16px, 4vw, 32px);
 

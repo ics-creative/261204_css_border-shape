@@ -43,11 +43,9 @@
 
         figure {
           width: min(100%, 74vw, 470px);
-          margin-inline: auto;
         }
 
         figcaption {
-          text-align: center;
           margin-block-end: clamp(6px, 1.6vw, 14px);
 
           .selector {
@@ -235,7 +233,6 @@
 
           summary {
             width: fit-content;
-            margin-inline: auto;
             color: var(--edge);
             cursor: pointer;
           }
@@ -265,7 +262,7 @@
           <label><input id="clip" type="checkbox" checked /> Clip</label>
         </div>
         <div class="methods">
-          <figure>
+          <figure class="center-inline">
             <figcaption><code>border-shape</code> <code class="selector">.shaped</code></figcaption>
             <div class="diagram">
               <div class="stage">
@@ -280,7 +277,7 @@
               </ul>
             </div>
           </figure>
-          <figure>
+          <figure class="center-inline">
             <figcaption><code>clip-path</code></figcaption>
             <div class="diagram mirrored">
               <div class="stage">
@@ -300,7 +297,7 @@
           </figure>
         </div>
         <details>
-          <summary>Compare CSS</summary>
+          <summary class="center-inline">Compare CSS</summary>
           <div class="methods">
             <pre><code>/* 配置の指定は省略 */
 .shaped {

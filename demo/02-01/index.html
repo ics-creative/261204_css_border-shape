@@ -19,7 +19,6 @@
         grid-template-rows: auto 1fr;
         gap: 8px;
         padding: 8px 0 0;
-        text-align: center;
         border: 1px solid #777180;
         border-radius: 10px;
 
@@ -52,7 +51,6 @@
 
       .comparison {
         width: min(100%, 768px);
-        margin-inline: auto;
         container-type: inline-size;
 
         .controls {
@@ -122,14 +120,14 @@
   </head>
   <body>
     <main>
-      <div class="comparison supported-content">
+      <div class="comparison center-inline supported-content">
         <div class="controls">
           <label><input id="shadow" type="checkbox" checked /> <code>box-shadow</code></label>
         </div>
         <div class="examples">
           <figure>
             <figcaption><code>border + ::before + ::after</code></figcaption>
-            <div class="sample">
+            <div class="sample text-center">
               <div class="bubble fukidashi-01-06">
                 <div>Hello!</div>
               </div>
@@ -137,7 +135,7 @@
           </figure>
           <figure>
             <figcaption><code>border-shape</code></figcaption>
-            <div class="sample">
+            <div class="sample text-center">
               <div class="bubble shaped">
                 <div>Hello!</div>
               </div>

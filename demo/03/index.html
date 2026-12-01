@@ -8,7 +8,6 @@
     <style>
       .section-demo {
         width: min(100%, 600px);
-        margin-inline: auto;
         container: section-nav / inline-size;
 
         nav {
@@ -84,9 +83,6 @@
 
         .swatches,
         .spacing {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
           gap: clamp(8px, 3vw, 22px);
           align-items: end;
           padding-inline-start: 0;
@@ -153,7 +149,7 @@
   </head>
   <body>
     <main>
-      <div class="section-demo supported-content">
+      <div class="section-demo center-inline supported-content">
         <nav>
           <a href="#palette" aria-current="location">Palette</a>
           <a href="#type">Type</a>
@@ -161,7 +157,7 @@
         </nav>
         <div class="panels">
           <section id="palette" class="panel">
-            <ul class="swatches">
+            <ul class="swatches flex-wrap-center">
               <li><span style="--swatch: var(--indigo)"></span><code>#302295</code></li>
               <li><span style="--swatch: var(--lavender)"></span><code>#B7AFF5</code></li>
               <li><span style="--swatch: var(--edge)"></span><code>#ECE8FF</code></li>
@@ -171,7 +167,7 @@
             <div class="type-sample"><strong>Aa</strong><span>System Rounded</span></div>
           </section>
           <section id="spacing" class="panel">
-            <ul class="spacing">
+            <ul class="spacing flex-wrap-center">
               <li><span style="--size: 8px"></span><code>8 px</code></li>
               <li><span style="--size: 16px"></span><code>16 px</code></li>
               <li><span style="--size: 24px"></span><code>24 px</code></li>

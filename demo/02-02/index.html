@@ -9,7 +9,6 @@
       .tooltip-demo {
         --tip-x: 50%;
         width: min(100%, 304px);
-        margin-inline: auto;
 
         .tooltip {
           /* 三角つまみの高さ・半幅と、本体の下辺のY座標。 */
@@ -17,7 +16,6 @@
           --tip-half-width: 9px;
           --body-bottom: calc(100% - var(--tip-depth) - 1px);
           padding: 12px 16px calc(12px + var(--tip-depth));
-          text-align: center;
           background: var(--indigo);
           border: 2px solid var(--edge);
           box-shadow: 4px 5px 0 var(--lavender);
@@ -80,7 +78,7 @@
   </head>
   <body>
     <main>
-      <div class="tooltip-demo supported-content">
+      <div class="tooltip-demo center-inline supported-content">
         <p class="tooltip">Copy link</p>
         <fieldset>
           <legend class="visually-hidden">Arrow position</legend>
