@@ -9,23 +9,23 @@
       .section-demo {
         width: min(100%, 600px);
         margin-inline: auto;
+        container: section-nav / inline-size;
 
         nav {
           --slant: clamp(12px, 2.5vw, 22px);
           --cap: 9px;
           display: flex;
-          flex-wrap: wrap;
-          row-gap: 8px;
           padding-inline-end: var(--slant);
-          margin-block-end: 14px;
+          margin-block-end: clamp(20px, 4cqi, 28px);
 
           a {
             position: relative;
-            flex: 1 1 min(100%, 12.5rem);
+            flex: 1 1 0;
+            min-inline-size: 0;
             display: grid;
             place-items: center;
             min-height: clamp(36px, 8vw, 44px);
-            /* 斜線を行内で重ね、折り返した行も同じ幅に収める */
+            /* 横並びでは左右の斜線を重ねる */
             margin-inline-end: calc(-1 * var(--slant));
             padding: 8px 7px;
             color: var(--muted);
@@ -159,6 +159,55 @@
           aspect-ratio: 1;
           background: var(--lavender);
           border-radius: 2px;
+        }
+      }
+
+      /* ナビに横幅が足りないときは、斜線と重なりを上下に移す */
+      @container section-nav (width < 34rem) {
+        .section-demo nav {
+          --slant: clamp(16px, 7cqi, 30px);
+          flex-direction: column;
+          padding-inline-end: 0;
+          padding-block-end: var(--slant);
+
+          a {
+            flex: auto;
+            min-block-size: calc(36px + var(--slant));
+            margin-inline-end: 0;
+            margin-block-end: calc(-1 * var(--slant));
+            border-shape: shape(
+              from 0 var(--slant),
+              line to 100% 0,
+              vline to calc(100% - var(--slant)),
+              line to 0 100%,
+              close
+            ) border-box;
+
+            &:first-child {
+              border-shape: shape(
+                from var(--cap) 0,
+                hline to calc(100% - var(--cap)),
+                arc to 100% var(--cap) of var(--cap) cw,
+                vline to calc(100% - var(--slant)),
+                line to 0 100%,
+                vline to var(--cap),
+                arc to var(--cap) 0 of var(--cap) cw,
+                close
+              ) border-box;
+            }
+
+            &:last-child {
+              border-shape: shape(
+                from 0 var(--slant),
+                line to 100% 0,
+                vline to calc(100% - var(--cap)),
+                arc to calc(100% - var(--cap)) 100% of var(--cap) cw,
+                hline to var(--cap),
+                arc to 0 calc(100% - var(--cap)) of var(--cap) cw,
+                close
+              ) border-box;
+            }
+          }
         }
       }
     </style>

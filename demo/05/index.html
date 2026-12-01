@@ -10,7 +10,7 @@
       .examples {
         display: flex;
         flex-wrap: wrap;
-        gap: clamp(10px, 3cqi, 24px);
+        gap: clamp(16px, 3cqi, 24px);
       }
 
       figure {
@@ -45,7 +45,7 @@
         place-items: start center;
         width: 100%;
         min-block-size: clamp(92px, 22cqi, 164px);
-        padding: clamp(8px, 3cqi, 24px) 8px clamp(16px, 4cqi, 30px);
+        padding: clamp(12px, 3cqi, 24px) 8px clamp(16px, 4cqi, 30px);
         color: #000;
         font: 16px "Zen Maru Gothic", serif;
         background: #ffffff;
@@ -66,7 +66,7 @@
         container-type: inline-size;
 
         .controls {
-          margin-block-end: 14px;
+          margin-block-end: clamp(20px, 4cqi, 32px);
         }
 
         /* 比較条件をそろえ、両方の本体に同じ box-shadow を適用する */
@@ -148,7 +148,7 @@
         </div>
         <div class="examples">
           <figure>
-            <figcaption lang="ja">枠 + 三角つまみのフキダシ</figcaption>
+            <figcaption><code>border + ::before + ::after</code></figcaption>
             <div class="sample">
               <div class="bubble fukidashi-01-06">
                 <div>Hello!</div>
