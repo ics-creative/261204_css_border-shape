@@ -16,8 +16,15 @@
   box-sizing: border-box;
 }
 
-body {
+body,
+fieldset,
+figure,
+pre,
+ul {
   margin: 0;
+}
+
+body {
   color: var(--ink);
   background: var(--canvas);
 }
@@ -41,6 +48,17 @@ code {
   font-family: ui-monospace, monospace;
 }
 
+.controls,
+figcaption,
+nav a,
+summary {
+  font-weight: 700;
+}
+
+nav a {
+  text-decoration: none;
+}
+
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -48,7 +66,6 @@ code {
   align-items: center;
   gap: 12px 24px;
   margin-block-end: clamp(16px, 4vw, 32px);
-  font-weight: 700;
 
   label {
     display: flex;
@@ -70,7 +87,6 @@ code {
 
 fieldset {
   min-inline-size: 0;
-  margin: 0;
   padding: 0;
   border: 0;
 }
@@ -79,7 +95,6 @@ fieldset {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
   clip-path: inset(50%);
 }
 

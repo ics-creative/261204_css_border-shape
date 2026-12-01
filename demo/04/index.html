@@ -43,13 +43,12 @@
 
         figure {
           width: min(100%, 74vw, 470px);
-          margin: 0 auto;
+          margin-inline: auto;
         }
 
         figcaption {
           text-align: center;
           margin-block-end: clamp(6px, 1.6vw, 14px);
-          font-weight: 700;
 
           .selector {
             color: var(--lavender);
@@ -76,7 +75,6 @@
         .callouts {
           position: absolute;
           inset: 0;
-          margin: 0;
           /* 画像に重ねた注釈が、マウス操作を受け取らないようにする */
           pointer-events: none;
         }
@@ -240,7 +238,6 @@
             width: fit-content;
             margin-inline: auto;
             color: var(--edge);
-            font-weight: 700;
             cursor: pointer;
           }
 
@@ -249,7 +246,6 @@
           }
 
           pre {
-            margin: 0;
             padding: 14px;
             overflow-x: auto;
             color: var(--edge);
