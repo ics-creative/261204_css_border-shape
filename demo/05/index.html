@@ -31,10 +31,14 @@
         border-radius: 10px;
 
         figcaption {
+          display: grid;
+          place-content: center;
+          padding-inline: 6px;
           color: var(--edge);
           font-size: clamp(0.75rem, 2.2vw, 0.95rem);
           font-weight: 700;
           line-height: 1.4;
+          text-wrap: balance;
         }
       }
 
@@ -93,6 +97,18 @@
           .bubble {
             scale: 1;
           }
+        }
+      }
+
+      @media (width < 380px) {
+        /* 左右の見出しとフキダシの高さをそろえる */
+        figure figcaption {
+          min-block-size: 2.8em;
+        }
+
+        .sample {
+          min-block-size: 80px;
+          padding-block-end: 8px;
         }
       }
     </style>
@@ -169,7 +185,7 @@
         </div>
         <div class="examples">
           <figure>
-            <figcaption><code>Pseudo-elements</code></figcaption>
+            <figcaption lang="ja">枠 + 三角つまみのフキダシ</figcaption>
             <div class="sample">
               <div class="bubble fukidashi-01-06">
                 <div>Hello!</div>
