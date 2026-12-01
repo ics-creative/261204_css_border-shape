@@ -20,20 +20,15 @@
             border-radius: 8px;
           }
 
-          label:hover {
+          label:hover,
+          input:checked + label {
             border-color: var(--edge);
           }
 
           input:checked + label {
             color: var(--indigo);
             background: var(--edge);
-            border-color: var(--edge);
           }
-        }
-
-        .stage {
-          display: grid;
-          place-items: center;
         }
 
         /* 本体から三角つまみまでを1本の閉じたパスとして描く */
@@ -51,14 +46,13 @@
           place-items: center;
           width: min(calc(100% - 16px), 58vw, 368px);
           aspect-ratio: 1.64;
-          margin: 0;
-          padding: 10px 20px;
-          padding-block-end: clamp(30px, 6vw, 44px);
+          margin-inline: auto;
+          padding: 10px 20px clamp(30px, 6vw, 44px);
           color: var(--indigo);
           background: var(--edge);
           border: 2px solid var(--edge);
           border-shape: var(--outline);
-          box-shadow: 7px 8px var(--violet);
+          box-shadow: 7px 8px var(--shadow-color, var(--violet));
 
           /* 会話を表す3つの点を装飾として描く */
           &::before {
@@ -90,7 +84,7 @@
           );
           color: var(--edge);
           background: var(--indigo);
-          box-shadow: 7px 8px var(--lavender);
+          --shadow-color: var(--lavender);
         }
 
         &:has(#cloud:checked) .bubble {
@@ -109,7 +103,7 @@
             close
           );
           background: var(--lavender);
-          box-shadow: 7px 8px var(--indigo);
+          --shadow-color: var(--indigo);
         }
       }
     </style>
@@ -134,9 +128,7 @@
             </div>
           </div>
         </fieldset>
-        <div class="stage">
-          <div class="bubble"></div>
-        </div>
+        <div class="bubble"></div>
       </div>
       <p class="unsupported">This browser does not support <code>border-shape</code>.</p>
     </main>

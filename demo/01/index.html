@@ -11,9 +11,7 @@
       }
 
       .comparison {
-        --card-width: min(100%, clamp(60px, 19vw, 205px));
         --shadow-offset: clamp(4px, 0.8vw, 8px);
-        --shadow-color: var(--lavender);
 
         .stage {
           /* 手法名を読める幅を残し、収まる数だけ横に並べる */
@@ -25,7 +23,6 @@
 
         figure {
           flex: 0 1 min(100%, 14.5rem);
-          min-inline-size: 0;
           /* 1列では写真の横にも手法名を置けるようにする */
           display: flex;
           flex-wrap: wrap;
@@ -47,41 +44,23 @@
             font-weight: 700;
           }
 
-          .featured {
-            color: var(--ink);
-          }
-
-          .featured::before {
-            /* 比較の主役を示す装飾。読み上げ用の文字は追加しない */
-            content: "";
-            display: inline-block;
-            width: 0.8em;
-            aspect-ratio: 1;
-            margin-inline-end: 0.3em;
-            background: var(--lavender);
-            clip-path: polygon(
-              50% 0%, 64% 34%, 100% 38%, 73% 63%, 80% 100%,
-              50% 81%, 20% 100%, 27% 63%, 0% 38%, 36% 34%
-            );
+          > :is(.photo, .shadow-wrapper) {
+            width: min(100%, clamp(60px, 19vw, 205px));
           }
         }
 
         /* 比較条件をそろえるため、輪郭・画像・枠線・影を共通化する */
         .photo {
           --hexagon: polygon(24% 7%, 75% 7%, 96% 51%, 77% 89%, 31% 94%, 4% 60%);
-          width: var(--card-width);
           aspect-ratio: 1;
           overflow: hidden;
-          background: transparent;
           border: clamp(2px, 0.5vw, 5px) solid var(--edge);
-          box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow-color);
 
           img {
             /* 同じ寸法のボックスに同じ画像を収める */
             display: block;
             width: 100%;
-            height: 100%;
-            object-fit: cover;
+            height: auto;
           }
 
           &.clipped {
@@ -99,27 +78,20 @@
           }
         }
 
-        .shadow-wrapper {
-          width: var(--card-width);
-
-          .photo {
-            width: 100%;
-            box-shadow: none;
+        &:has(#shadow:checked) {
+          figure > .photo {
+            box-shadow: var(--shadow-offset) var(--shadow-offset) var(--lavender);
           }
-        }
 
-        &:has(#shadow:checked) .shadow-wrapper {
-          /* 親に適用し、切り抜いた後の輪郭に同じ色・距離の影を付ける */
-          filter: drop-shadow(var(--shadow-offset) var(--shadow-offset) 0 var(--shadow-color));
+          .shadow-wrapper {
+            /* 親に指定して、切り抜いた後の輪郭に影を付ける */
+            filter: drop-shadow(var(--shadow-offset) var(--shadow-offset) var(--lavender));
+          }
         }
 
         &:has(#border:not(:checked)) .photo {
           /* 幅を0にして、枠線を外したときの写真の輪郭を比較する */
           border-width: 0;
-        }
-
-        &:has(#shadow:not(:checked)) .photo {
-          box-shadow: none;
         }
       }
     </style>
@@ -136,7 +108,7 @@
             <div class="photo shaped">
               <img src="./beach.webp" width="720" height="720" alt="Waves on a beach at sunrise" />
             </div>
-            <figcaption><code class="featured">border-shape</code></figcaption>
+            <figcaption><code>border-shape</code></figcaption>
           </figure>
           <figure>
             <div class="photo clipped">

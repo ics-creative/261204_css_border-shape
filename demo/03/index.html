@@ -6,13 +6,8 @@
     <title>Viewfinder | CSS border-shape</title>
     <link rel="stylesheet" href="../base.css" />
     <style>
-      main {
-        padding-block: clamp(10px, 2vw, 24px);
-      }
-
       .viewfinder-demo {
         --photo-left: -12%;
-        --frame-fill: var(--lavender);
         --shadow-offset: clamp(3px, 0.7vw, 7px);
         --outer: polygon(17% 3%, 83% 3%, 98% 27%, 98% 73%, 83% 97%, 17% 97%, 2% 73%, 2% 27%);
         --inner: shape(
@@ -27,12 +22,6 @@
           curve to 26% 18% with 13% 30% / 20% 18%,
           close
         );
-
-        /* 同じ写真、寸法、パス、枠色を両方式で使う */
-        @supports (background-clip: border-area) {
-          --frame-fill:
-            linear-gradient(146deg, var(--edge), var(--lavender) 32%, #8d7ee4 68%, #6857c7);
-        }
 
         input[type="range"] {
           width: clamp(112px, 25vw, 208px);
@@ -51,11 +40,7 @@
         }
 
         figcaption {
-          display: flex;
-          justify-content: center;
-          align-items: baseline;
-          flex-wrap: wrap;
-          gap: 8px;
+          text-align: center;
           margin-block-end: clamp(6px, 1.6vw, 14px);
           font-weight: 700;
 
@@ -85,7 +70,6 @@
           position: absolute;
           inset: 0;
           margin: 0;
-          padding: 0;
           list-style: none;
           pointer-events: none;
         }
@@ -104,7 +88,6 @@
 
           .label {
             flex: 0 0 calc(var(--label-space) - 12px);
-            color: var(--ink);
             font-size: clamp(0.82rem, 1.6vw, 1rem);
             font-weight: 700;
             text-align: end;
@@ -188,7 +171,6 @@
 
         .viewfinder {
           position: relative;
-          width: 100%;
           aspect-ratio: 1.65;
           border: 1px solid transparent;
 
@@ -196,7 +178,6 @@
             position: absolute;
             inset-block-start: 12%;
             inset-inline-start: var(--photo-left);
-            display: block;
             width: 140%;
             height: 76%;
             object-fit: cover;
@@ -209,11 +190,6 @@
           border-color: var(--lavender);
           border-shape: var(--outer) border-box var(--inner) border-box;
           box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--violet);
-
-          @supports (background-clip: border-area) {
-            border-color: transparent;
-            background: var(--frame-fill) border-area;
-          }
         }
 
         .clipped {
@@ -231,7 +207,7 @@
               content: "";
               position: absolute;
               inset: 0;
-              background: var(--frame-fill);
+              background: var(--lavender);
               clip-path: var(--outer);
             }
           }
@@ -265,11 +241,9 @@
 
           .methods {
             margin-block-start: 16px;
-            row-gap: 10px;
           }
 
           pre {
-            min-width: 0;
             margin: 0;
             padding: 14px;
             overflow-x: auto;
@@ -328,7 +302,9 @@
         <details>
           <summary>Compare CSS</summary>
           <div class="methods">
-            <pre><code>.shaped {
+            <pre><code>/* 配置の指定は省略 */
+.shaped {
+  border-color: var(--lavender);
   border-shape:
     var(--outer) border-box
     var(--inner) border-box;
@@ -342,13 +318,8 @@
     overflow: hidden;
   }
 }</code></pre>
-            <pre><code>.clipped {
-  .shell,
-  .window {
-    position: absolute;
-    inset: -1px;
-  }
-
+            <pre><code>/* 配置の指定は省略 */
+.clipped {
   .shell {
     filter: drop-shadow(
       var(--shadow-offset)
@@ -357,9 +328,7 @@
 
     &amp;::before {
       content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--frame-fill);
+      background: var(--lavender);
       clip-path: var(--outer);
     }
   }

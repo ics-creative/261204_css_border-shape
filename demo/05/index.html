@@ -19,7 +19,6 @@
         min-inline-size: 0;
         display: grid;
         grid-template-rows: auto 1fr;
-        justify-items: center;
         gap: 8px;
         margin: 0;
         padding: 8px 0 0;
@@ -28,8 +27,6 @@
         border-radius: 10px;
 
         figcaption {
-          display: grid;
-          place-content: center;
           padding-inline: 6px;
           color: var(--edge);
           font-size: clamp(0.75rem, 2.2vw, 0.95rem);
@@ -43,20 +40,21 @@
       .sample {
         display: grid;
         place-items: start center;
-        width: 100%;
         min-block-size: clamp(92px, 22cqi, 164px);
         padding: clamp(12px, 3cqi, 24px) 8px clamp(16px, 4cqi, 30px);
         color: #000;
         font: 16px "Zen Maru Gothic", serif;
         background: #ffffff;
         border-radius: 0 0 9px 9px;
+      }
 
-        .bubble {
-          box-sizing: content-box;
-          /* 枠線や影の指定を変えず、両方を同じ倍率で拡大する */
-          scale: clamp(1, calc(100cqi / 430px), 1.8);
-          transform-origin: top center;
-        }
+      .bubble {
+        box-sizing: content-box;
+        padding: 12px 16px;
+        border: 2px solid #333333;
+        /* 枠線や影の指定を変えず、両方を同じ倍率で拡大する */
+        scale: clamp(1, calc(100cqi / 430px), 1.8);
+        transform-origin: top center;
       }
 
       .comparison {
@@ -74,52 +72,42 @@
           box-shadow: 4px 6px 0 var(--lavender);
         }
       }
-    </style>
-    <!-- 旧作例 01-06 のCSSを転載。Copyright (c) 2024 ICS INC. (MIT) -->
-    <style>
+
+      /* 旧作例 01-06 をもとに実装。Copyright (c) 2024 ICS INC. (MIT) */
       .fukidashi-01-06 {
         position: relative;
-        width: fit-content;
-        padding: 12px 16px;
-        border: 2px solid #333333;
         border-radius: 4px;
 
-        &::before {
+        &::before,
+        &::after {
           content: "";
+          box-sizing: border-box;
           position: absolute;
-          bottom: -5px;
           left: 50%;
           width: 15px;
           height: 15px;
-          box-sizing: border-box;
-          background-color: #ffffff; /* 背景色と同じ色を指定 */
           rotate: 135deg;
           translate: -50% 0;
+        }
+
+        &::before {
+          /* 四角い本体の下辺を隠す */
+          bottom: -5px;
+          background: #fff;
         }
 
         &::after {
-          content: "";
-          position: absolute;
           bottom: -8px;
-          left: 50%;
-          width: 15px;
-          height: 15px;
-          box-sizing: border-box;
           border: 2px solid;
           border-color: #333333 #333333 transparent transparent;
-          rotate: 135deg;
-          translate: -50% 0;
         }
       }
-    </style>
-    <style>
+
       .shaped {
         /* 三角つまみまで背景が届くよう、ボックス内に余白を確保する */
         --base: calc(100% - 11px);
-        width: fit-content;
-        padding: 12px 16px 23px;
-        background-color: #ffffff;
-        border: 2px solid #333333;
+        padding-block-end: 23px;
+        background: #fff;
 
         /* 本体の下辺から三角つまみにつなぎ、1周の輪郭を描く */
         border-shape: shape(

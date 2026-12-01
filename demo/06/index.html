@@ -13,18 +13,17 @@
 
         nav {
           --slant: clamp(12px, 2.5vw, 22px);
-          --cap: 9px;
+          --start: var(--slant) 0;
+          --end: calc(100% - var(--slant)) 100%;
           display: flex;
           padding-inline-end: var(--slant);
           margin-block-end: clamp(20px, 4cqi, 28px);
 
           a {
-            position: relative;
-            flex: 1 1 0;
-            min-inline-size: 0;
+            flex: 1;
             display: grid;
             place-items: center;
-            min-height: clamp(36px, 8vw, 44px);
+            min-block-size: 44px;
             /* 横並びでは左右の斜線を重ねる */
             margin-inline-end: calc(-1 * var(--slant));
             padding: 8px 7px;
@@ -35,38 +34,16 @@
             background: #2c2932;
             border: 1px solid #9389a4;
 
-            border-shape: shape(
-              from var(--slant) 0,
-              hline to 100%,
-              line to calc(100% - var(--slant)) 100%,
-              hline to 0,
-              close
-            ) border-box;
+            /* 向きに応じて斜線の端点を変え、同じ多角形を使う */
+            border-shape: polygon(var(--start), 100% 0, var(--end), 0 100%) border-box;
 
-            /* ナビ全体の外側の角だけを丸める */
+            /* 先頭と末尾は、隣り合う側にだけ斜線をつくる */
             &:first-child {
-              border-shape: shape(
-                from var(--cap) 0,
-                hline to 100%,
-                line to calc(100% - var(--slant)) 100%,
-                hline to var(--cap),
-                arc to 0 calc(100% - var(--cap)) of var(--cap) cw,
-                vline to var(--cap),
-                arc to var(--cap) 0 of var(--cap) cw,
-                close
-              ) border-box;
+              --start: 0 0;
             }
 
             &:last-child {
-              border-shape: shape(
-                from var(--slant) 0,
-                hline to calc(100% - var(--cap)),
-                arc to 100% var(--cap) of var(--cap) cw,
-                vline to calc(100% - var(--cap)),
-                arc to calc(100% - var(--cap)) 100% of var(--cap) cw,
-                hline to 0,
-                close
-              ) border-box;
+              --end: 100% 100%;
             }
 
             &:hover {
@@ -166,6 +143,8 @@
       @container section-nav (width < 34rem) {
         .section-demo nav {
           --slant: clamp(16px, 7cqi, 30px);
+          --start: 0 var(--slant);
+          --end: 100% calc(100% - var(--slant));
           flex-direction: column;
           padding-inline-end: 0;
           padding-block-end: var(--slant);
@@ -175,38 +154,6 @@
             min-block-size: calc(36px + var(--slant));
             margin-inline-end: 0;
             margin-block-end: calc(-1 * var(--slant));
-            border-shape: shape(
-              from 0 var(--slant),
-              line to 100% 0,
-              vline to calc(100% - var(--slant)),
-              line to 0 100%,
-              close
-            ) border-box;
-
-            &:first-child {
-              border-shape: shape(
-                from var(--cap) 0,
-                hline to calc(100% - var(--cap)),
-                arc to 100% var(--cap) of var(--cap) cw,
-                vline to calc(100% - var(--slant)),
-                line to 0 100%,
-                vline to var(--cap),
-                arc to var(--cap) 0 of var(--cap) cw,
-                close
-              ) border-box;
-            }
-
-            &:last-child {
-              border-shape: shape(
-                from 0 var(--slant),
-                line to 100% 0,
-                vline to calc(100% - var(--cap)),
-                arc to calc(100% - var(--cap)) 100% of var(--cap) cw,
-                hline to var(--cap),
-                arc to 0 calc(100% - var(--cap)) of var(--cap) cw,
-                close
-              ) border-box;
-            }
           }
         }
       }
