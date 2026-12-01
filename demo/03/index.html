@@ -3,250 +3,155 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Viewfinder | CSS border-shape</title>
+    <title>Section Navigation | CSS border-shape</title>
     <link rel="stylesheet" href="../base.css" />
     <style>
-      .viewfinder-demo {
-        --photo-left: -12%;
-        --shadow-offset: clamp(3px, 0.7vw, 7px);
-        --outer: polygon(17% 3%, 83% 3%, 98% 27%, 98% 73%, 83% 97%, 17% 97%, 2% 73%, 2% 27%);
-        --inner: shape(
-          from 26% 18%,
-          hline to 74%,
-          curve to 88% 38% with 80% 18% / 87% 30%,
-          curve to 88% 62% with 90% 44% / 90% 56%,
-          curve to 74% 82% with 87% 70% / 80% 82%,
-          hline to 26%,
-          curve to 12% 62% with 20% 82% / 13% 70%,
-          curve to 12% 38% with 10% 56% / 10% 44%,
-          curve to 26% 18% with 13% 30% / 20% 18%,
-          close
-        );
+      .section-demo {
+        width: min(100%, 600px);
+        margin-inline: auto;
+        container: section-nav / inline-size;
 
-        input[type="range"] {
-          width: clamp(112px, 25vw, 208px);
+        nav {
+          /* 斜辺の端点をずらす分だけ、隣の項目を重ねる。 */
+          --slant: clamp(12px, 2.5vw, 22px);
+          --start: var(--slant) 0;
+          --end: calc(100% - var(--slant)) 100%;
+          display: flex;
+          padding-inline-end: var(--slant);
+          margin-block-end: clamp(20px, 4cqi, 28px);
+
+          a {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            min-block-size: 44px;
+            margin-inline-end: calc(-1 * var(--slant));
+            padding: 8px 7px;
+            color: var(--muted);
+            font-size: clamp(0.75rem, 2.8vw, 0.95rem);
+            font-weight: 700;
+            text-decoration: none;
+            background: #2c2932;
+            border: 1px solid #9389a4;
+
+            /* 向きに応じて斜線の端点を変え、同じ多角形を使う */
+            border-shape: polygon(var(--start), 100% 0, var(--end), 0 100%) border-box;
+
+            /* 先頭と末尾は、隣り合う側にだけ斜線をつくる */
+            &:first-child {
+              --start: 0 0;
+            }
+
+            &:last-child {
+              --end: 100% 100%;
+            }
+
+            &:hover {
+              background: #403751;
+            }
+
+            &[aria-current="location"] {
+              z-index: 1;
+              color: var(--ink);
+              background: var(--indigo);
+              border-width: 2px;
+              border-color: var(--lavender);
+            }
+
+            &:focus-visible {
+              /* 隣の項目より手前に、斜線に沿うリングを描く */
+              z-index: 2;
+              outline: 2px solid var(--focus);
+              outline-offset: 3px;
+            }
+          }
         }
 
-        .methods {
+        .panels {
+          background: #2c2932;
+          border: 1px solid #777180;
+          border-radius: 10px;
+
+          &:not(:has(:target)) > :first-child,
+          .panel:target {
+            display: grid;
+          }
+
+          .panel {
+            display: none;
+            place-items: center;
+            min-height: clamp(86px, 17vw, 142px);
+            padding: clamp(10px, 2.8vw, 20px) 12px;
+          }
+        }
+
+        .swatches,
+        .spacing {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: clamp(8px, 3vw, 22px);
+          align-items: end;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+
+          li {
+            display: grid;
+            justify-items: center;
+            gap: 8px;
+            color: var(--edge);
+            font-size: 0.75rem;
+          }
+        }
+
+        .swatches span {
+          width: clamp(48px, 12vw, 76px);
+          aspect-ratio: 1.65;
+          background: var(--swatch);
+          border: 1px solid #a49ab7;
+          border-radius: 6px;
+        }
+
+        .type-sample {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-          gap: clamp(16px, 3vw, 28px);
-        }
+          justify-items: center;
+          color: var(--edge);
 
-        figure {
-          width: min(100%, 74vw, 470px);
-          margin: 0 auto;
-        }
+          strong {
+            font-size: clamp(2.5rem, 8vw, 3.25rem);
+            line-height: 1;
+          }
 
-        figcaption {
-          text-align: center;
-          margin-block-end: clamp(6px, 1.6vw, 14px);
-          font-weight: 700;
-
-          .selector {
-            color: var(--lavender);
+          span {
+            margin-block-start: 8px;
             font-size: 0.8rem;
           }
         }
 
-        .diagram {
-          --label-space: clamp(108px, 13vw, 128px);
-          position: relative;
-          padding-inline-start: var(--label-space);
-
-          &.mirrored {
-            padding-inline: 0 var(--label-space);
-          }
+        .spacing span {
+          width: var(--size);
+          aspect-ratio: 1;
+          background: var(--lavender);
+          border-radius: 2px;
         }
+      }
 
-        .stage {
-          overflow: clip;
-          overflow-clip-margin: 8px;
-        }
+      /* ナビに横幅が足りないときは、斜線と重なりを上下に移す */
+      @container section-nav (width < 34rem) {
+        .section-demo nav {
+          --slant: clamp(16px, 7cqi, 30px);
+          --start: 0 var(--slant);
+          --end: 100% calc(100% - var(--slant));
+          flex-direction: column;
+          padding-inline-end: 0;
+          padding-block-end: var(--slant);
 
-        .callouts {
-          position: absolute;
-          inset: 0;
-          margin: 0;
-          list-style: none;
-          pointer-events: none;
-        }
-
-        .callout {
-          --tail: calc((100% - var(--label-space)) * var(--rest));
-          position: absolute;
-          inset-block-start: var(--height);
-          inset-inline: 0 var(--tail);
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          line-height: 1.2;
-          translate: 0 -50%;
-
-          .label {
-            flex: 0 0 calc(var(--label-space) - 12px);
-            font-size: clamp(0.82rem, 1.6vw, 1rem);
-            font-weight: 700;
-            text-align: end;
-          }
-
-          code {
-            display: block;
-            margin-block-start: 3px;
-            color: var(--lavender);
-            font-size: clamp(0.7rem, 1.4vw, 0.78rem);
-          }
-
-          &::before {
-            content: "";
-            flex: 1;
-            order: 1;
-            border-block-start: 1px solid var(--edge);
-            transform: skewY(var(--slope));
-            transform-origin: right center;
-          }
-
-          &::after {
-            content: "";
-            position: absolute;
-            inset-inline-end: 0;
-            width: 9px;
-            aspect-ratio: 1;
-            border: 1px solid var(--edge);
-            border-radius: 50%;
-            background: var(--indigo);
-            translate: 50% 0;
-          }
-
-          &.frame-note {
-            --height: 9%;
-            --rest: 0.81;
-            --slope: -10deg;
-          }
-
-          &.clip-note {
-            --height: 51%;
-            --rest: 0.88;
-            --slope: 6deg;
-          }
-
-          &.shadow-note {
-            --height: 98%;
-            --rest: 0.72;
-            --slope: 9deg;
-          }
-        }
-
-        .mirrored .callout {
-          inset-inline: var(--tail) 0;
-          flex-direction: row-reverse;
-
-          .label {
-            text-align: start;
-          }
-
-          &::before {
-            transform-origin: left center;
-          }
-
-          &::after {
-            inset-inline: 0 auto;
-            translate: -50% 0;
-          }
-
-          &.shadow-note {
-            --height: 84%;
-            --rest: 0.94;
-          }
-        }
-
-        &:has(#clip:not(:checked)) .clip-note {
-          opacity: 0.55;
-        }
-
-        .viewfinder {
-          position: relative;
-          aspect-ratio: 1.65;
-          border: 1px solid transparent;
-
-          img {
-            position: absolute;
-            inset-block-start: 12%;
-            inset-inline-start: var(--photo-left);
-            width: 140%;
-            height: 76%;
-            object-fit: cover;
-            object-position: center 49%;
-          }
-        }
-
-        .shaped {
-          /* フレーム要素に外周、内周、影をまとめて指定する */
-          border-color: var(--lavender);
-          border-shape: var(--outer) border-box var(--inner) border-box;
-          box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--violet);
-        }
-
-        .clipped {
-          /* 筐体と写真用の窓を、同じ寸法で重ねる */
-          .shell,
-          .window {
-            position: absolute;
-            inset: -1px;
-          }
-
-          .shell {
-            filter: drop-shadow(var(--shadow-offset) var(--shadow-offset) 0 var(--violet));
-
-            &::before {
-              content: "";
-              position: absolute;
-              inset: 0;
-              background: var(--lavender);
-              clip-path: var(--outer);
-            }
-          }
-
-          .window {
-            /* 写真の配置基準を border-shape 版の padding box にそろえる */
-            border: 1px solid transparent;
-          }
-        }
-
-        &:has(#clip:checked) {
-          .shaped {
-            overflow: hidden;
-          }
-
-          .clipped .window {
-            clip-path: var(--inner);
-          }
-        }
-
-        details {
-          margin-block-start: clamp(16px, 3vw, 36px);
-
-          summary {
-            width: fit-content;
-            margin-inline: auto;
-            color: var(--edge);
-            font-weight: 700;
-            cursor: pointer;
-          }
-
-          .methods {
-            margin-block-start: 16px;
-          }
-
-          pre {
-            margin: 0;
-            padding: 14px;
-            overflow-x: auto;
-            color: var(--edge);
-            font-size: 0.75rem;
-            background: #292728;
-            border: 1px solid #777180;
-            border-radius: 8px;
+          a {
+            flex: auto;
+            min-block-size: calc(36px + var(--slant));
+            margin-inline-end: 0;
+            margin-block-end: calc(-1 * var(--slant));
           }
         }
       }
@@ -254,101 +159,63 @@
   </head>
   <body>
     <main>
-      <div class="viewfinder-demo supported-content">
-        <div class="controls">
-          <label>Pan <input id="pan" type="range" min="-40" max="0" value="-12" /></label>
-          <label><input id="clip" type="checkbox" checked /> Clip</label>
+      <div class="section-demo supported-content">
+        <nav>
+          <a href="#palette" aria-current="location">Palette</a>
+          <a href="#type">Type</a>
+          <a href="#spacing">Spacing</a>
+        </nav>
+        <div class="panels">
+          <section id="palette" class="panel">
+            <ul class="swatches">
+              <li><span style="--swatch: var(--indigo)"></span><code>#302295</code></li>
+              <li><span style="--swatch: var(--lavender)"></span><code>#B7AFF5</code></li>
+              <li><span style="--swatch: var(--edge)"></span><code>#ECE8FF</code></li>
+            </ul>
+          </section>
+          <section id="type" class="panel">
+            <div class="type-sample"><strong>Aa</strong><span>System Rounded</span></div>
+          </section>
+          <section id="spacing" class="panel">
+            <ul class="spacing">
+              <li><span style="--size: 8px"></span><code>8 px</code></li>
+              <li><span style="--size: 16px"></span><code>16 px</code></li>
+              <li><span style="--size: 24px"></span><code>24 px</code></li>
+            </ul>
+          </section>
         </div>
-        <div class="methods">
-          <figure>
-            <figcaption><code>border-shape</code> <code class="selector">.shaped</code></figcaption>
-            <div class="diagram">
-              <div class="stage">
-                <div class="viewfinder shaped">
-                  <img src="../01/beach.webp" width="720" height="720" alt="Waves on a beach at sunrise" />
-                </div>
-              </div>
-              <ul class="callouts">
-                <li class="callout frame-note"><span class="label">Frame</span></li>
-                <li class="callout clip-note"><span class="label">Clip</span></li>
-                <li class="callout shadow-note"><span class="label">Shadow</span></li>
-              </ul>
-            </div>
-          </figure>
-          <figure>
-            <figcaption><code>clip-path</code></figcaption>
-            <div class="diagram mirrored">
-              <div class="stage">
-                <div class="viewfinder clipped">
-                  <div class="shell"></div>
-                  <div class="window">
-                    <img src="../01/beach.webp" width="720" height="720" alt="Waves on a beach at sunrise" />
-                  </div>
-                </div>
-              </div>
-              <ul class="callouts">
-                <li class="callout frame-note"><span class="label">Frame <code>.shell::before</code></span></li>
-                <li class="callout clip-note"><span class="label">Clip <code>.window</code></span></li>
-                <li class="callout shadow-note"><span class="label">Shadow <code>.shell</code></span></li>
-              </ul>
-            </div>
-          </figure>
-        </div>
-        <details>
-          <summary>Compare CSS</summary>
-          <div class="methods">
-            <pre><code>/* 配置の指定は省略 */
-.shaped {
-  border-color: var(--lavender);
-  border-shape:
-    var(--outer) border-box
-    var(--inner) border-box;
-  box-shadow:
-    var(--shadow-offset)
-    var(--shadow-offset) 0 var(--violet);
-}
-
-.viewfinder-demo:has(#clip:checked) {
-  .shaped {
-    overflow: hidden;
-  }
-}</code></pre>
-            <pre><code>/* 配置の指定は省略 */
-.clipped {
-  .shell {
-    filter: drop-shadow(
-      var(--shadow-offset)
-      var(--shadow-offset) 0 var(--violet)
-    );
-
-    &amp;::before {
-      content: "";
-      background: var(--lavender);
-      clip-path: var(--outer);
-    }
-  }
-}
-
-.viewfinder-demo:has(#clip:checked) {
-  .clipped .window {
-    clip-path: var(--inner);
-  }
-}</code></pre>
-          </div>
-        </details>
       </div>
       <p class="unsupported">This browser does not support <code>border-shape</code>.</p>
     </main>
     <script>
-      const pan = document.querySelector("#pan");
-      const demo = document.querySelector(".viewfinder-demo");
+      const links = Array.from(document.querySelectorAll(".section-demo nav a"));
 
-      function updatePan() {
-        demo.style.setProperty("--photo-left", `${pan.value}%`);
+      for (const link of links) {
+        link.addEventListener("keydown", (event) => {
+          if (event.key !== " " || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+            return;
+          }
+
+          event.preventDefault();
+          if (!event.repeat) {
+            link.click();
+          }
+        });
       }
 
-      pan.addEventListener("input", updatePan);
-      window.addEventListener("pageshow", updatePan);
+      function updateCurrentLink() {
+        const current = links.find((link) => link.hash === location.hash) ?? links[0];
+        for (const link of links) {
+          if (link === current) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        }
+      }
+
+      updateCurrentLink();
+      window.addEventListener("hashchange", updateCurrentLink);
     </script>
   </body>
 </html>

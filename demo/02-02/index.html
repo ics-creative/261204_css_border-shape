@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tooltip Arrow | CSS border-shape</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      .tooltip-demo {
+        --tip-x: 50%;
+        width: min(100%, 304px);
+        margin-inline: auto;
+
+        .tooltip {
+          /* 三角つまみの高さ・半幅と、本体の下辺のY座標。 */
+          --tip-depth: 11px;
+          --tip-half-width: 9px;
+          --body-bottom: calc(100% - var(--tip-depth) - 1px);
+          margin: 0;
+          padding: 12px 16px calc(12px + var(--tip-depth));
+          font-weight: 700;
+          text-align: center;
+          background: var(--indigo);
+          border: 2px solid var(--edge);
+          box-shadow: 4px 5px 0 var(--lavender);
+
+          /* 下辺に三角つまみを組み込み、枠線と影を同じ輪郭に沿わせる */
+          border-shape: shape(
+            from 11px 1px,
+            hline to calc(100% - 11px),
+            arc to calc(100% - 1px) 11px of 10px cw,
+            vline to calc(var(--body-bottom) - 10px),
+            arc to calc(100% - 11px) var(--body-bottom) of 10px cw,
+            hline to calc(var(--tip-x) + var(--tip-half-width)),
+            line to var(--tip-x) calc(100% - 1px),
+            line to calc(var(--tip-x) - var(--tip-half-width)) var(--body-bottom),
+            hline to 11px,
+            arc to 1px calc(var(--body-bottom) - 10px) of 10px cw,
+            vline to 11px,
+            arc to 11px 1px of 10px cw,
+            close
+          ) border-box;
+        }
+
+        .choices {
+          gap: 6px 0;
+          margin-block: 24px 0;
+
+          .choice {
+            flex: 1 1 64px;
+            justify-items: center;
+
+            label {
+              padding: 6px 9px;
+              color: var(--edge);
+              font-size: 0.875rem;
+              border: 1px solid transparent;
+              border-radius: 7px;
+
+              &:hover {
+                border-color: var(--lavender);
+              }
+            }
+
+            input:checked + label {
+              color: var(--indigo);
+              background: var(--edge);
+            }
+          }
+        }
+
+        /* 選択した位置に合わせて三角つまみのX座標だけを変える */
+        &:has(#left:checked) {
+          --tip-x: calc(100% / 6);
+        }
+
+        &:has(#right:checked) {
+          --tip-x: calc(100% * 5 / 6);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tooltip-demo supported-content">
+        <p class="tooltip">Copy link</p>
+        <fieldset>
+          <legend class="visually-hidden">Arrow position</legend>
+          <div class="choices controls">
+            <div class="choice">
+              <input id="left" name="arrow" type="radio" />
+              <label for="left">Left</label>
+            </div>
+            <div class="choice">
+              <input id="center" name="arrow" type="radio" checked />
+              <label for="center">Center</label>
+            </div>
+            <div class="choice">
+              <input id="right" name="arrow" type="radio" />
+              <label for="right">Right</label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      <p class="unsupported">This browser does not support <code>border-shape</code>.</p>
+    </main>
+  </body>
+</html>

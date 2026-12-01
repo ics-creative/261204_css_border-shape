@@ -100,7 +100,7 @@
       }
 
       .shaped {
-        /* 三角つまみまで背景が届くよう、ボックス内に余白を確保する */
+        /* --base は本体の下辺のY座標。残りの高さを三角つまみに使う。 */
         --base: calc(100% - 11px);
         padding-block-end: 23px;
         background: #fff;
