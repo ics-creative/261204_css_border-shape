@@ -62,13 +62,7 @@ summary,
   font-weight: 700;
 }
 
-nav a {
-  text-decoration: none;
-}
-
-figcaption,
-.text-center,
-.tooltip {
+figcaption {
   text-align: center;
 }
 
