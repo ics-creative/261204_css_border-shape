@@ -28,7 +28,7 @@ main {
   width: min(920px, calc(100% - 32px));
   min-height: 100svh;
   margin-inline: auto;
-  padding-block: clamp(32px, 6vw, 64px);
+  padding-block: clamp(8px, 2vw, 32px);
 }
 
 a {
@@ -52,7 +52,7 @@ code {
   justify-content: center;
   align-items: center;
   gap: 12px 24px;
-  margin-block-end: clamp(24px, 5vw, 48px);
+  margin-block-end: clamp(10px, 3vw, 32px);
   font-weight: 700;
 
   label {

@@ -43,12 +43,15 @@
         }
 
         .choices {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          row-gap: 6px;
           margin-block-start: 13px;
 
           .choice {
-            justify-self: center;
+            flex: 1 1 64px;
+            justify-items: center;
 
             label {
               padding: 6px 9px;
@@ -70,7 +73,7 @@
           }
         }
 
-        /* 3等分した選択肢の中央に合わせ、三角つまみのX座標だけを変える */
+        /* 選択した位置に合わせて三角つまみのX座標だけを変える */
         &:has(#left:checked) {
           --tip-x: calc(100% / 6);
         }

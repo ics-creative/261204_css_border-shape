@@ -7,21 +7,26 @@
     <link rel="stylesheet" href="../base.css" />
     <style>
       .section-demo {
-        width: min(100%, 520px);
+        width: min(100%, 600px);
         margin-inline: auto;
 
         nav {
           --slant: clamp(12px, 2.5vw, 22px);
           --cap: 9px;
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
+          display: flex;
+          flex-wrap: wrap;
+          row-gap: 8px;
+          padding-inline-end: var(--slant);
           margin-block-end: 14px;
 
           a {
             position: relative;
+            flex: 1 1 min(100%, 12.5rem);
             display: grid;
             place-items: center;
-            min-height: 44px;
+            min-height: clamp(36px, 8vw, 44px);
+            /* 斜線を行内で重ね、折り返した行も同じ幅に収める */
+            margin-inline-end: calc(-1 * var(--slant));
             padding: 8px 7px;
             color: var(--muted);
             font-size: clamp(0.75rem, 2.8vw, 0.95rem);
@@ -29,11 +34,6 @@
             text-decoration: none;
             background: #2c2932;
             border: 1px solid #9389a4;
-
-            /* 右へ広げた分だけ次の項目と重ね、同じ斜線を境界にする */
-            &:not(:last-child) {
-              width: calc(100% + var(--slant));
-            }
 
             border-shape: shape(
               from var(--slant) 0,
@@ -105,14 +105,16 @@
           .panel {
             display: none;
             place-items: center;
-            min-height: 142px;
-            padding: 20px 12px;
+            min-height: clamp(86px, 17vw, 142px);
+            padding: clamp(10px, 2.8vw, 20px) 12px;
           }
         }
 
         .swatches,
         .spacing {
           display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
           gap: clamp(8px, 3vw, 22px);
           align-items: end;
           margin: 0;
@@ -142,7 +144,7 @@
           color: var(--edge);
 
           strong {
-            font-size: 3.25rem;
+            font-size: clamp(2.5rem, 8vw, 3.25rem);
             line-height: 1;
           }
 
