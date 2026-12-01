@@ -51,7 +51,6 @@
             }
 
             &[aria-current="location"] {
-              /* 境目に重なる選択中の枠線を手前に出す */
               z-index: 1;
               color: var(--ink);
               background: var(--indigo);
@@ -73,7 +72,6 @@
           border: 1px solid #777180;
           border-radius: 10px;
 
-          /* ハッシュがない初期表示では先頭のセクションを開く */
           &:not(:has(:target)) > :first-child,
           .panel:target {
             display: grid;
@@ -192,7 +190,6 @@
     <script>
       const links = Array.from(document.querySelectorAll(".section-demo nav a"));
 
-      // Spaceでも切り替えられるようにし、キーを押し続けたときのスクロールを防ぐ
       for (const link of links) {
         link.addEventListener("keydown", (event) => {
           if (event.key !== " " || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
@@ -206,7 +203,6 @@
         });
       }
 
-      // 戻る・進むや、ハッシュ付きURLで開いた場合にも現在地をそろえる
       function updateCurrentLink() {
         const current = links.find((link) => link.hash === location.hash) ?? links[0];
         for (const link of links) {

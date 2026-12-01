@@ -41,7 +41,6 @@ code {
   font-family: ui-monospace, monospace;
 }
 
-/* 操作部を作品と同じ中央線にそろえる */
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -76,7 +75,6 @@ fieldset {
   border: 0;
 }
 
-/* グループ名は読み上げ用に残し、画面には表示しない */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -85,7 +83,6 @@ fieldset {
   clip-path: inset(50%);
 }
 
-/* 選択肢はネイティブのラジオボタンとして残し、表示はラベルに任せる */
 .choice {
   position: relative;
   display: inline-grid;

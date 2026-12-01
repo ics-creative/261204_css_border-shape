@@ -14,7 +14,6 @@
         --shadow-offset: clamp(4px, 0.8vw, 8px);
 
         .stage {
-          /* 手法名を読める幅を残し、収まる数だけ横に並べる */
           display: flex;
           flex-wrap: wrap;
           justify-content: center;
@@ -23,7 +22,6 @@
 
         figure {
           flex: 0 1 min(100%, 14.5rem);
-          /* 1列では写真の横にも手法名を置けるようにする */
           display: flex;
           flex-wrap: wrap;
           align-content: start;
@@ -57,7 +55,6 @@
           border: clamp(2px, 0.5vw, 5px) solid var(--edge);
 
           img {
-            /* 同じ寸法のボックスに同じ画像を収める */
             display: block;
             width: 100%;
             height: auto;
@@ -90,7 +87,6 @@
         }
 
         &:has(#border:not(:checked)) .photo {
-          /* 幅を0にして、枠線を外したときの写真の輪郭を比較する */
           border-width: 0;
         }
       }

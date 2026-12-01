@@ -14,7 +14,6 @@
       }
 
       figure {
-        /* 見出しを読める幅を残し、足りなくなったら次の段に送る */
         flex: 1 1 min(100%, 15rem);
         min-inline-size: 0;
         display: grid;
@@ -36,7 +35,6 @@
         }
       }
 
-      /* 旧デモの白い背景と文字の指定を、両方のプレビューに適用する */
       .sample {
         display: grid;
         place-items: start center;
@@ -52,13 +50,11 @@
         box-sizing: content-box;
         padding: 12px 16px;
         border: 2px solid #333333;
-        /* 枠線や影の指定を変えず、両方を同じ倍率で拡大する */
         scale: clamp(1, calc(100cqi / 430px), 1.8);
         transform-origin: top center;
       }
 
       .comparison {
-        /* 記事の埋め込みではコンパクトに、広い画面では比較枠を広げる */
         width: min(100%, 768px);
         margin-inline: auto;
         container-type: inline-size;

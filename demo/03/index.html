@@ -29,7 +29,6 @@
 
         .methods {
           display: grid;
-          /* 注釈と画像を読める幅を確保してから横に並べる */
           grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
           gap: clamp(16px, 3vw, 28px);
         }
@@ -61,7 +60,6 @@
         }
 
         .stage {
-          /* 写真のはみ出しを抑えつつ、フレームの影が収まる余白を確保する */
           overflow: clip;
           overflow-clip-margin: 8px;
         }
@@ -75,7 +73,6 @@
         }
 
         .callout {
-          /* --rest でフレーム端から注釈の点までの距離を決める */
           --tail: calc((100% - var(--label-space)) * var(--rest));
           position: absolute;
           inset-block-start: var(--height);
@@ -100,7 +97,6 @@
             font-size: clamp(0.7rem, 1.4vw, 0.78rem);
           }
 
-          /* 線の傾きを変えても、点を置く側は同じ座標に留める */
           &::before {
             content: "";
             flex: 1;
@@ -164,7 +160,6 @@
           }
         }
 
-        /* Clip が無効なときは、切り抜き位置の注釈を薄くする */
         &:has(#clip:not(:checked)) .clip-note {
           opacity: 0.55;
         }
@@ -348,7 +343,6 @@
       const pan = document.querySelector("#pan");
       const demo = document.querySelector(".viewfinder-demo");
 
-      // 両方の写真を同じ量だけ動かし、枠と窓のパスは固定する
       function updatePan() {
         demo.style.setProperty("--photo-left", `${pan.value}%`);
       }
