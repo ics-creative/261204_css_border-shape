@@ -24,7 +24,7 @@
           border: 2px solid var(--edge);
           box-shadow: 4px 5px 0 var(--lavender);
 
-          /* 下辺にしっぽを組み込み、枠線と影を同じ輪郭に沿わせる */
+          /* 下辺に三角つまみを組み込み、枠線と影を同じ輪郭に沿わせる */
           border-shape: shape(
             from 11px 1px,
             hline to calc(100% - 11px),
@@ -70,7 +70,7 @@
           }
         }
 
-        /* 3等分した選択肢の中央に合わせ、しっぽのX座標だけを変える */
+        /* 3等分した選択肢の中央に合わせ、三角つまみのX座標だけを変える */
         &:has(#left:checked) {
           --tip-x: calc(100% / 6);
         }

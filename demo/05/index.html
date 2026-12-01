@@ -162,14 +162,14 @@
     </style>
     <style>
       .shaped {
-        /* しっぽまで背景が届くよう、ボックス内に余白を確保する */
+        /* 三角つまみまで背景が届くよう、ボックス内に余白を確保する */
         --base: calc(100% - 11px);
         width: fit-content;
         padding: 12px 16px 23px;
         background-color: #ffffff;
         border: 2px solid #333333;
 
-        /* 本体の下辺からしっぽにつなぎ、1周の輪郭を描く */
+        /* 本体の下辺から三角つまみにつなぎ、1周の輪郭を描く */
         border-shape: shape(
           from 3px 0,
           hline to calc(100% - 3px),

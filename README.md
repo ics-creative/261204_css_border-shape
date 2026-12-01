@@ -5,9 +5,9 @@
 | デモ | 確認できること |
 | --- | --- |
 | [画像の枠線と影の比較](./demo/01/index.html) | `border-shape`、`clip-path`、`mask-image`、`clip-path` + `drop-shadow()` による同じ六角形の枠線と影 |
-| [フキダシ](./demo/02/index.html) | 曲線としっぽをつなぐ `shape()` の3種類のパス |
+| [フキダシ](./demo/02/index.html) | 本体と三角つまみをつなぐ `shape()` の3種類のパス |
 | [ビューファインダー](./demo/03/index.html) | 動く写真を切り抜く同じUIで、枠・影・切り抜きを担当する要素とCSSを比較 |
-| [ツールチップ](./demo/04/index.html) | `shape()` のしっぽの位置を左・中央・右に切り替え、枠線と影が輪郭に追従することを確認 |
+| [ツールチップ](./demo/04/index.html) | `shape()` の三角つまみの位置を左・中央・右に切り替え、枠線と影が輪郭に追従することを確認 |
 | [枠付きフキダシの比較](./demo/05/index.html) | [旧記事の三角つまみ](https://ics-creative.github.io/240425_fukidashi/01-06/)と `border-shape` で、`box-shadow` の描画を比較 |
 | [横並びナビゲーション](./demo/06/index.html) | 斜めの境界でつながるナビ項目に沿った枠線とフォーカスリング |
 
