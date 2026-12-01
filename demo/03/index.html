@@ -59,7 +59,6 @@
             &:focus-visible {
               /* 隣の項目より手前に、斜線に沿うリングを描く */
               z-index: 2;
-              outline: 2px solid var(--focus);
               outline-offset: 3px;
             }
           }
@@ -144,7 +143,6 @@
           padding-block-end: var(--slant);
 
           a {
-            flex: auto;
             min-block-size: calc(36px + var(--slant));
             margin-inline-end: 0;
             margin-block-end: calc(-1 * var(--slant));

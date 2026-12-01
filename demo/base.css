@@ -20,7 +20,8 @@ body,
 fieldset,
 figure,
 pre,
-ul {
+ul,
+.tooltip {
   margin: 0;
 }
 
@@ -51,7 +52,9 @@ code {
 .controls,
 figcaption,
 nav a,
-summary {
+summary,
+.tooltip,
+.callout .label {
   font-weight: 700;
 }
 
@@ -63,7 +66,6 @@ nav a {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
   gap: 12px 24px;
   margin-block-end: clamp(16px, 4vw, 32px);
 
