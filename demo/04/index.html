@@ -42,8 +42,18 @@
         }
 
         figure {
+          /* 見出しとビューファインダーの中心をそろえるため、注釈の幅を共有する。 */
+          --label-space: clamp(108px, 13vw, 128px);
           width: min(100%, 74vw, 470px);
           margin-inline: auto;
+
+          :is(figcaption, .diagram) {
+            padding-inline-start: var(--label-space);
+          }
+
+          &.mirrored :is(figcaption, .diagram) {
+            padding-inline: 0 var(--label-space);
+          }
         }
 
         figcaption {
@@ -56,14 +66,7 @@
         }
 
         .diagram {
-          /* 注釈の文字に使う幅。残りがプレビューの幅になる。 */
-          --label-space: clamp(108px, 13vw, 128px);
           position: relative;
-          padding-inline-start: var(--label-space);
-
-          &.mirrored {
-            padding-inline: 0 var(--label-space);
-          }
         }
 
         .stage {
@@ -279,9 +282,9 @@
               </ul>
             </div>
           </figure>
-          <figure>
+          <figure class="mirrored">
             <figcaption><code>clip-path</code></figcaption>
-            <div class="diagram mirrored">
+            <div class="diagram">
               <div class="stage">
                 <div class="viewfinder clipped">
                   <div class="shell"></div>
